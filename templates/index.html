@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="mb-4">Panel de soporte</h1>
+
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card text-bg-primary mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Total tickets</h5>
+          <p class="card-text fs-3 fw-bold">{{ total }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-bg-warning mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Pendientes</h5>
+          <p class="card-text fs-3 fw-bold">{{ pendientes }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-bg-info mb-3">
+        <div class="card-body">
+          <h5 class="card-title">En revisión</h5>
+          <p class="card-text fs-3 fw-bold">{{ en_revision }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card text-bg-success mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Solucionados</h5>
+          <p class="card-text fs-3 fw-bold">{{ solucionados }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <h4>Computadoras con más fallas</h4>
+      <table class="table table-sm table-striped">
+        <thead>
+          <tr>
+            <th>ID computadora</th>
+            <th># tickets</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in top %}
+          <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="2" class="text-muted">Aún no hay datos.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="col-md-6 mb-4">
+      <h4>Últimos tickets</h4>
+      <table class="table table-sm table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Lab</th>
+            <th>Comp</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in ultimos %}
+          <tr>
+            <td>{{ t[0] }}</td>
+            <td>{{ t[1] }}</td>
+            <td>{{ t[2] }}</td>
+            <td>{{ t[3] }}</td>
+            <td>{{ t[4] }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="text-muted">Aún no hay tickets.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

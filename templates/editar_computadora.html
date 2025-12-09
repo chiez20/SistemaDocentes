@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="mb-4">Editar computadora</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="post">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Laboratorio</label>
+            <input type="text" name="laboratorio" class="form-control" required
+                   value="{{ comp[1] }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">ID computadora</label>
+            <input type="text" name="codigo" class="form-control" required
+                   value="{{ comp[2] }}">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Componentes</label>
+          <textarea name="componentes" class="form-control" rows="3">{{ comp[3] }}</textarea>
+        </div>
+        <a href="{{ url_for('computadoras.lista_computadoras') }}" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

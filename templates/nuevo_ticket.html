@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="mb-4">Nuevo ticket de soporte</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <p class="text-muted mb-3">
+        Complete los siguientes campos para reportar un problema de una computadora.
+      </p>
+      <form method="post">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Laboratorio</label>
+            <input type="text" name="laboratorio" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">ID computadora (ej: 1-2)</label>
+            <input type="text" name="codigo" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Profesor (opcional)</label>
+            <input type="text" name="profesor" class="form-control">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Describa el problema</label>
+          <textarea name="descripcion" class="form-control" rows="4" required placeholder="Ej: La computadora se sobrecalienta muy seguido."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enviar ticket</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}

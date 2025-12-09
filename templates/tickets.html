@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="mb-4">Tickets de soporte</h1>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <form class="row g-3" method="get">
+        <div class="col-md-3">
+          <label class="form-label">Laboratorio</label>
+          <input type="text" name="lab" value="{{ filtro_lab }}" class="form-control">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">ID computadora</label>
+          <input type="text" name="codigo" value="{{ filtro_codigo }}" class="form-control">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Estado</label>
+          <select name="estado" class="form-select">
+            <option value="Todos" {% if filtro_estado == "Todos" %}selected{% endif %}>Todos</option>
+            <option value="Pendiente" {% if filtro_estado == "Pendiente" %}selected{% endif %}>Pendiente</option>
+            <option value="En revisión" {% if filtro_estado == "En revisión" %}selected{% endif %}>En revisión</option>
+            <option value="Solucionado" {% if filtro_estado == "Solucionado" %}selected{% endif %}>Solucionado</option>
+          </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <button type="submit" class="btn btn-secondary me-2">Aplicar filtros</button>
+          <a href="{{ url_for('tickets.lista_tickets') }}" class="btn btn-outline-secondary">Limpiar</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover table-sm align-middle">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Fecha</th>
+          <th>Lab</th>
+          <th>Comp</th>
+          <th>Profesor</th>
+          <th>Prioridad</th>
+          <th>Estado</th>
+          <th>Problema</th>
+          <th>PDF</th>
+          <th style="width: 150px;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tickets %}
+        <tr>
+          <td>{{ t[0] }}</td>
+          <td>{{ t[1] }}</td>
+          <td>{{ t[2] }}</td>
+          <td>{{ t[3] }}</td>
+          <td>{{ t[5] }}</td>
+          <td>{{ t[6] }}</td>
+          <td>{{ t[7] }}</td>
+          <td style="white-space: pre-wrap; max-width: 260px;">{{ t[4] }}</td>
+          <td>
+            <a class="btn btn-sm btn-outline-secondary"
+               href="{{ url_for('tickets.descargar_pdf', ticket_id=t[0]) }}">
+              PDF
+            </a>
+          </td>
+          <td>
+            <a class="btn btn-sm btn-outline-primary mb-1"
+               href="{{ url_for('tickets.editar_ticket', ticket_id=t[0]) }}">
+              Editar
+            </a>
+              {% if t[7] != "Solucionado" %}
+  <form action="{{ url_for('tickets.marcar_solucionado', ticket_id=t[0]) }}"
+        method="post" style="display:inline;">
+    <button type="submit" class="btn btn-sm btn-outline-success mb-1">
+      Solucionado
+    </button>
+  </form>
+
+  <form action="{{ url_for('tickets.marcar_revision', ticket_id=t[0]) }}"
+      method="post" style="display:inline;">
+  <button type="submit" class="btn btn-sm btn-outline-warning mb-1">
+    En revisión
+  </button>
+</form>
+  {% endif %}
+            <form action="{{ url_for('tickets.eliminar_ticket', ticket_id=t[0]) }}"
+                  method="post" style="display:inline;">
+              <button type="submit"
+                      class="btn btn-sm btn-outline-danger"
+                      onclick="return confirm('¿Seguro que quieres eliminar este ticket?');">
+                Eliminar
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="10" class="text-muted">Aún no hay tickets registrados.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="mb-4">Computadoras del colegio</h1>
+
+  <div class="card mb-4">
+    <div class="card-header">Registrar nueva computadora</div>
+    <div class="card-body">
+      <form method="post">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Laboratorio</label>
+            <input type="text" name="laboratorio" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">ID computadora (ej: 1-2)</label>
+            <input type="text" name="codigo" class="form-control" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Componentes (RAM, CPU, disco, etc.)</label>
+          <textarea name="componentes" class="form-control" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Guardar computadora</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">Listado de computadoras</div>
+    <div class="card-body">
+      <form class="row g-3 mb-3" method="get">
+        <div class="col-md-4">
+          <label class="form-label">Buscar por laboratorio</label>
+          <input type="text" name="lab" value="{{ filtro_lab }}" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Buscar por ID computadora</label>
+          <input type="text" name="codigo" value="{{ filtro_codigo }}" class="form-control">
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+          <button type="submit" class="btn btn-secondary me-2">Aplicar filtros</button>
+          <a href="{{ url_for('computadoras.lista_computadoras') }}" class="btn btn-outline-secondary">Limpiar</a>
+        </div>
+      </form>
+
+      <table class="table table-striped table-hover table-sm">
+        <thead>
+          <tr>
+            <th>Laboratorio</th>
+            <th>ID</th>
+            <th>Componentes</th>
+            <th style="width: 140px;">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for c in computadoras %}
+          <tr>
+            <td>{{ c[1] }}</td>  {# Laboratorio #}
+            <td>{{ c[2] }}</td>  {# Codigo #}
+            <td style="white-space: pre-wrap;">{{ c[3] }}</td> {# Componentes #}
+            <td>
+              <a href="{{ url_for('computadoras.editar_computadora', id_comp=c[0]) }}"
+                 class="btn btn-sm btn-outline-primary mb-1">
+                Editar
+              </a>
+              <form action="{{ url_for('computadoras.eliminar_computadora', id_comp=c[0]) }}"
+                    method="post" style="display:inline;">
+                <button type="submit"
+                        class="btn btn-sm btn-outline-danger"
+                        onclick="return confirm('¿Seguro que quieres eliminar esta computadora?');">
+                  Eliminar
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="text-muted">Aún no hay computadoras registradas.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

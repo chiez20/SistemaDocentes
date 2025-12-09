@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="mb-4">Editar ticket #{{ t[0] }}</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="post">
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Laboratorio</label>
+            <input type="text" name="laboratorio" class="form-control"
+                   required value="{{ t[2] }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">ID computadora</label>
+            <input type="text" name="codigo" class="form-control"
+                   required value="{{ t[3] }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Profesor</label>
+            <input type="text" name="profesor" class="form-control"
+                   value="{{ t[5] }}">
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-md-4">
+            <label class="form-label">Prioridad</label>
+            <select name="prioridad" class="form-select">
+              <option value="Alta" {% if t[6] == "Alta" %}selected{% endif %}>Alta</option>
+              <option value="Media" {% if t[6] == "Media" %}selected{% endif %}>Media</option>
+              <option value="Baja" {% if t[6] == "Baja" %}selected{% endif %}>Baja</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Estado</label>
+            <select name="estado" class="form-select">
+              <option value="Pendiente" {% if t[7] == "Pendiente" %}selected{% endif %}>Pendiente</option>
+              <option value="En revisión" {% if t[7] == "En revisión" %}selected{% endif %}>En revisión</option>
+              <option value="Solucionado" {% if t[7] == "Solucionado" %}selected{% endif %}>Solucionado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción del problema</label>
+          <textarea name="descripcion" class="form-control" rows="4" required>{{ t[4] }}</textarea>
+        </div>
+
+        <a href="{{ url_for('tickets.lista_tickets') }}" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
